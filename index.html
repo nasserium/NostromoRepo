@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio 3D</title>
+  </head>
+  <body>
+    <nav id="nav">
+      <a href="#" class="nav-link active" data-section="0">Inicio</a>
+      <a href="#" class="nav-link" data-section="1">Proyectos</a>
+      <a href="#" class="nav-link" data-section="2">Skills</a>
+      <a href="#" class="nav-link" data-section="3">Contacto</a>
+    </nav>
+
+    <div id="sections">
+      <section class="section" data-index="0">
+        <h1>Hola, soy <span class="highlight">Tu Nombre</span></h1>
+        <p>Desarrollador web & creativo 3D</p>
+      </section>
+      <section class="section" data-index="1">
+        <h2>Proyectos</h2>
+        <div class="cards">
+          <div class="card">Proyecto 1</div>
+          <div class="card">Proyecto 2</div>
+          <div class="card">Proyecto 3</div>
+        </div>
+      </section>
+      <section class="section" data-index="2">
+        <h2>Skills</h2>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Three.js</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Blender</span>
+        </div>
+      </section>
+      <section class="section" data-index="3">
+        <h2>Contacto</h2>
+        <p>email@ejemplo.com</p>
+        <p>github.com/tuusuario</p>
+      </section>
+    </div>
+
+    <div id="dots">
+      <span class="dot active" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+      <span class="dot" data-index="3"></span>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
