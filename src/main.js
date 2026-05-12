@@ -5,6 +5,8 @@ const SECTION_COUNT = 4
 let currentSection = 0
 let isAnimating = false
 
+const sectionsContainer = document.getElementById('sections')
+
 const scene = new THREE.Scene()
 scene.fog = new THREE.Fog(0x0a0a0a, 10, 25)
 
@@ -80,6 +82,8 @@ const particlesMat = new THREE.PointsMaterial({
 const particles = new THREE.Points(particlesGeo, particlesMat)
 scene.add(particles)
 
+sectionsContainer.style.transform = 'translateX(0vw)'
+
 function goToSection(index) {
   if (isAnimating || index === currentSection) return
   isAnimating = true
@@ -87,6 +91,7 @@ function goToSection(index) {
 
   const targetX = sectionPositions[index]
   const startX = camera.position.x
+  const startSection = Math.round(startX / 6)
   const duration = 800
   const startTime = performance.now()
 
@@ -95,6 +100,9 @@ function goToSection(index) {
     const t = Math.min(elapsed / duration, 1)
     const ease = 1 - Math.pow(1 - t, 3)
     camera.position.x = startX + (targetX - startX) * ease
+
+    const current = startSection + (index - startSection) * ease
+    sectionsContainer.style.transform = `translateX(${-current * 100}vw)`
 
     document.querySelectorAll('.nav-link').forEach((el) => el.classList.remove('active'))
     document.querySelector(`.nav-link[data-section="${index}"]`)?.classList.add('active')
